@@ -17,7 +17,9 @@ const pageVariants = {
 };
 
 const Dashboard: React.FC = () => {
-  const { logout, user } = useAuth();
+  // CORREÇÃO AQUI: Removemos o 'user' que não estava sendo usado
+  // Ou usamos 'user: _user' se quiser manter a referência sem erro
+  const { logout } = useAuth();
   const navigate = useNavigate();
   const [selectedVideo, setSelectedVideo] = useState<Video | null>(null);
 
@@ -27,7 +29,7 @@ const Dashboard: React.FC = () => {
   };
 
   return (
-    <motion.div 
+    <motion.div
       className="dashboard-vinyl-container"
       initial="initial"
       animate="in"
@@ -47,8 +49,8 @@ const Dashboard: React.FC = () => {
       <div className="dashboard-grid">
         {/* Left Column: Vinyl */}
         <div className="vinyl-column">
-          <VinylPlayer 
-            isPlaying={!!selectedVideo} 
+          <VinylPlayer
+            isPlaying={!!selectedVideo}
             currentTrack={selectedVideo ? `0${mockVideos.findIndex(v => v.id === selectedVideo.id) + 1}. ${selectedVideo.title.substring(0, 15)}...` : "DASHBOARD CLIENTE"}
             duration={selectedVideo ? selectedVideo.duration : "0:00"}
           />
@@ -60,17 +62,17 @@ const Dashboard: React.FC = () => {
             <div className="tracklist-view">
               <div className="dashboard-hero-title">
                 <h1>
-                  <span className="title-bold">SUA MARCA MERECE</span><br/>
+                  <span className="title-bold">SUA MARCA MERECE</span><br />
                   <span className="title-italic">ser vista.</span>
                 </h1>
               </div>
-              
+
               <div className="tracklist-section">
                 <h2 className="module-title">Módulo 1</h2>
                 <div className="tracklist">
                   {mockVideos.map((video, index) => (
-                    <motion.div 
-                      key={video.id} 
+                    <motion.div
+                      key={video.id}
                       className="track-item"
                       whileHover={{ scale: 1.02 }}
                       transition={{ type: "spring", stiffness: 400, damping: 25 }}
@@ -88,7 +90,7 @@ const Dashboard: React.FC = () => {
               </div>
             </div>
           ) : (
-            <motion.div 
+            <motion.div
               className="player-view"
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
@@ -97,15 +99,15 @@ const Dashboard: React.FC = () => {
               <button className="back-to-list-btn" onClick={() => setSelectedVideo(null)}>
                 <ArrowLeft size={18} /> Voltar para a lista
               </button>
-              
+
               <div className="active-video-container">
                 <div className="player-wrapper">
-                  <Player 
-                    url={selectedVideo.url} 
+                  <Player
+                    url={selectedVideo.url}
                     className="react-player"
-                    width="100%" 
-                    height="100%" 
-                    controls 
+                    width="100%"
+                    height="100%"
+                    controls
                     playing
                   />
                 </div>
