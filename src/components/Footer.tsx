@@ -12,7 +12,6 @@ const Footer: React.FC = () => {
         </div>
 
 
-
         <div className="footer-copyright">
           &copy; {currentYear} SocialFlow. Todos os direitos reservados.
         </div>
